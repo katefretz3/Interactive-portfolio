@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kate Fretz - UX Designer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0 auto 16px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 16px 20px;
+            border-radius: 20px;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-bottom-right-radius: 8px;
+        }
+
+        .message.assistant .message-content {
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 8px;
+        }
+
+        .suggested-questions {
+            padding: 0 24px 20px;
+        }
+
+        .suggested-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .input-container {
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .input-field {
+            flex: 1;
+            min-height: 48px;
+            max-height: 120px;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 24px;
+            font-family: inherit;
+            font-size: 16px;
+            resize: none;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #667eea;
+        }
+
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            border-bottom-left-radius: 8px;
+            max-width: 70%;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #94a3b8;
+            border-radius: 50%;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingAnimation {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+
+        .welcome-message h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+                margin: 0;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .suggestions {
+                flex-direction: column;
+            }
+
+            .suggestion-btn {
+                align-self: flex-start;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="profile-avatar">KF</div>
+                <h1>Kate Fretz</h1>
+                <p>UX Designer & Researcher from Burlington, ON</p>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <div class="welcome-message">
+                    <h2>👋 Hi! I'm Kate's Portfolio Assistant</h2>
+                    <p>Ask me anything about Kate's experience, skills, projects, or what makes her a great addition to your team!</p>
+                </div>
+            </div>
+
+            <div class="suggested-questions">
+                <div class="suggested-title">Try asking:</div>
+                <div class="suggestions">
+                    <button class="suggestion-btn" onclick="askQuestion('What makes Kate a good UX designer?')">What makes Kate a good UX designer?</button>
+                    <button class="suggestion-btn" onclick="askQuestion('Tell me about her research experience')">Tell me about her research experience</button>
+                    <button class="suggestion-btn" onclick="askQuestion('What are her key skills?')">What are her key skills?</button>
+                    <button class="suggestion-btn" onclick="askQuestion('Why should we hire Kate?')">Why should we hire Kate?</button>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        class="input-field" 
+                        id="messageInput" 
+                        placeholder="Ask me anything about Kate..."
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const responses = {
+            "what makes kate a good ux designer": "Kate stands out as a UX designer because she combines technical expertise with a research-first approach:<br><br>• <strong>Research-Driven:</strong> Conducts meaningful studies that generate actionable insights<br>• <strong>Full-Stack UX:</strong> Covers user research, interaction design, and accessibility<br>• <strong>Problem Solver:</strong> Focuses on solving real user problems, not just pretty interfaces<br>• <strong>Award Winner:</strong> Third place at ACERS research showcase proves she can communicate findings clearly<br>• <strong>Collaborative:</strong> Works effectively with cross-functional teams and stakeholders",
+            
+            "tell me about her research experience": "Kate's research credentials are impressive:<br><br>• <strong>Gamification Study:</strong> 2-week diary study comparing Duolingo vs Khan Academy<br>• <strong>Methodology:</strong> 8 participants, 10-day learning periods, comprehensive data analysis<br>• <strong>Key Finding:</strong> Duolingo users showed higher engagement (13.75 avg days vs 20 days)<br>• <strong>Recognition:</strong> Third-place research poster at Academic Creative and Engaged Research Showcase<br>• <strong>Impact:</strong> Research reveals how game mechanics drive flow states in digital learning",
+            
+            "what are her key skills": "Kate's skill set covers the complete UX process:<br><br><strong>Research & Strategy:</strong><br>• User research & usability testing<br>• Competitive analysis<br>• Data analysis & insights<br><br><strong>Design & Prototyping:</strong><br>• Wireframing & prototyping<br>• Interaction & visual design<br>• Information architecture<br><br><strong>Technical:</strong><br>• Accessibility design<br>• Responsive web design<br>• Cross-functional collaboration<br><br><strong>Academic Excellence:</strong><br>• Dean's Honour Roll (2021-2025)<br>• Scotiabank UX award winner (2022, 2023)",
+            
+            "why should we hire kate": "Here's what makes Kate an incredible team addition:<br><br>• <strong>Research-Driven Designer:</strong> Validates designs with real user data, not just assumptions<br>• <strong>Academic Excellence:</strong> Consistent high achiever with proven discipline and intelligence<br>• <strong>Real-World Experience:</strong> Internship experience plus hands-on project work<br>• <strong>Growth Mindset:</strong> Currently pursuing MA in Digital Experience Innovation<br>• <strong>Bridge Builder:</strong> Connects design, development, and business stakeholders effectively<br><br>Kate brings analytical thinking, creative problem-solving, and genuine user empathy - exactly what great UX teams need!",
+            
+            "what projects has kate worked on": "Kate's project portfolio demonstrates diverse UX skills:<br><br>• <strong>Gamification Research Study:</strong> Award-winning comparison of learning platforms revealing engagement patterns<br>• <strong>InvestDEFY Web Design:</strong> Responsive interface design with competitive analysis and usability improvements<br>• <strong>UXDSA Branding:</strong> Complete visual identity system including logos, banners, and digital assets<br><br>Each project showcases different strengths: rigorous research, practical design implementation, and strategic brand thinking.",
+            
+            "tell me about her education": "Kate's educational background shows both foundation and forward-thinking:<br><br>• <strong>BA User Experience Design</strong> - Wilfrid Laurier University (2021-2025)<br>• <strong>MA Digital Experience Innovation</strong> - University of Waterloo (2025-2026)<br>• <strong>Academic Achievement:</strong> Dean's Honour Roll every year<br>• <strong>Practical Focus:</strong> Combines theoretical knowledge with hands-on application<br><br>This gives her both solid UX fundamentals and cutting-edge innovation perspective.",
+            
+            "what awards has kate received": "Kate's awards span multiple areas of excellence:<br><br>• <strong>Academic Recognition:</strong> Dean's Honour Roll recipient (2021-2025)<br>• <strong>Industry Recognition:</strong> Scotiabank Experiential Learning award for UX Designers (2022, 2023)<br>• <strong>Research Excellence:</strong> Third-place research poster at ACERS (2025)<br><br>These awards prove she excels in academics, industry application, and research communication.",
+            
+            "where is kate located": "Kate is strategically located in Burlington, Ontario:<br><br>• <strong>Greater Toronto Area:</strong> Heart of Canada's major tech hub<br>• <strong>Easy Access:</strong> Close to Toronto and Waterloo's innovation corridor<br>• <strong>Flexible:</strong> Perfect for regional collaboration or remote international work<br>• <strong>Tech Ecosystem:</strong> Surrounded by leading tech companies and startups",
+            
+            "how can i contact kate": "Ready to connect with Kate?<br><br>• <strong>Email:</strong> Fretz.kate3@gmail.com<br>• <strong>Phone:</strong> 905-379-5283<br>• <strong>Portfolio:</strong> www.katefretz.com<br><br>She's always excited to discuss new opportunities and would love to hear about your project or team!",
+            
+            "tell me about flow state research": "Kate's flow state research has practical applications for any digital experience:<br><br>• <strong>The Discovery:</strong> Duolingo users frequently entered flow states (losing track of time)<br>• <strong>Key Elements:</strong> Clear goals, immediate feedback, balanced challenge, reward systems<br>• <strong>User Behavior:</strong> 15-minute sessions often extended much longer due to engagement<br>• <strong>Comparison:</strong> Khan Academy users learned effectively but didn't achieve same immersion<br>• <strong>Application:</strong> Principles apply to designing engaging experiences in any domain<br><br>This research shows Kate understands what drives user engagement at a deep level."
+        };
+
+        function normalizeQuestion(question) {
+            return question.toLowerCase()
+                .replace(/[^\w\s]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function findBestResponse(question) {
+            const normalized = normalizeQuestion(question);
+            
+            // Direct matches
+            if (responses[normalized]) {
+                return responses[normalized];
+            }
+            
+            // Keyword matching
+            const keywords = {
+                'good|great|excellent|asset|hire|why': responses["why should we hire kate"],
+                'skills|abilities|expertise|competencies': responses["what are her key skills"],
+                'research|study|gamification|flow|duolingo': responses["tell me about her research experience"],
+                'projects|work|portfolio|experience': responses["what projects has kate worked on"],
+                'education|school|university|degree': responses["tell me about her education"],
+                'awards|recognition|achievements|honours': responses["what awards has kate received"],
+                'location|where|based|ontario|burlington': responses["where is kate located"],
+                'contact|email|phone|reach': responses["how can i contact kate"],
+                'flow state|immersion|engagement': responses["tell me about flow state research"]
+            };
+            
+            for (const [pattern, response] of Object.entries(keywords)) {
+                const regex = new RegExp(pattern, 'i');
+                if (regex.test(normalized)) {
+                    return response;
+                }
+            }
+            
+            // Default responses for common question types
+            if (normalized.includes('hello') || normalized.includes('hi')) {
+                return "Hello! I'm here to help you learn about Kate Fretz, a talented UX Designer and Researcher. Feel free to ask me anything about her experience, skills, projects, or what makes her a great addition to any team!";
+            }
+            
+            if (normalized.includes('who is kate') || normalized.includes('about kate')) {
+                return "Kate Fretz is a University-educated UX Designer from Burlington, ON with expertise in user research, interaction design, and accessibility. She's currently completing her MA in Digital Experience Innovation at University of Waterloo and has won multiple awards for her research and academic excellence. Kate is passionate about creating intuitive digital experiences through user-centered design.";
+            }
+            
+            // Fallback response
+            return "That's a great question! I'd love to tell you more about Kate. You might want to ask about her research experience, key skills, recent projects, or why she'd be a valuable addition to your team. You can also reach out to her directly at Fretz.kate3@gmail.com or check out her portfolio at www.katefretz.com!";
+        }
+
+        function addMessage(content, isUser = false) {
+            const messagesContainer = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'assistant'}`;
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.innerHTML = content;
+            
+            messageDiv.appendChild(messageContent);
+            messagesContainer.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message assistant';
+            typingDiv.id = 'typing-indicator';
+            
+            const typingContent = document.createElement('div');
+            typingContent.className = 'typing-indicator';
+            typingContent.innerHTML = `
+                <span>Kate's assistant is typing</span>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            
+            typingDiv.appendChild(typingContent);
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            return typingDiv;
+        }
+
+        function hideTypingIndicator(typingElement) {
+            if (typingElement) {
+                typingElement.remove();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Clear welcome message if it exists
+            const welcomeMessage = document.querySelector('.welcome-message');
+            if (welcomeMessage) {
+                welcomeMessage.remove();
+            }
+            
+            // Add user message
+            addMessage(message, true);
+            
+            // Clear input and disable send button
+            input.value = '';
+            sendBtn.disabled = true;
+            
+            // Show typing indicator
+            const typingIndicator = showTypingIndicator();
+            
+            // Simulate realistic response delay
+            await new Promise(resolve => setTimeout(resolve, 1500 + Math.random() * 1000));
+            
+            // Hide typing indicator and add response
+            hideTypingIndicator(typingIndicator);
+            const response = findBestResponse(message);
+            addMessage(response);
+            
+            // Re-enable send button
+            sendBtn.disabled = false;
+            input.focus();
+        }
+
+        function askQuestion(question) {
+            document.getElementById('messageInput').value = question;
+            sendMessage();
+        }
+
+        // Event listeners
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // Focus input on load
+        window.addEventListener('load', function() {
+            document.getElementById('messageInput').focus();
+        });
+    </script>
+</body>
+</html>
